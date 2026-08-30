@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石头的心</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="site-title">石头的心</h1>
+            <p class="site-subtitle">记录生活 · 分享瞬间 · 留住美好</p>
+        </div>
+    </header>
+
+    <nav class="nav" role="navigation" aria-label="主导航">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html" class="active" aria-current="page">首页</a></li>
+            <li class="nav-item"><a href="album.html">相册</a></li>
+            <li class="nav-item"><a href="shitou.html">石头记</a></li>
+        </ul>
+    </nav>
+
+    <main class="main" role="main">
+        <section class="section" aria-labelledby="profile-title">
+            <h2 id="profile-title" class="section-title">个人档案</h2>
+            <div class="profile-grid">
+                <div class="profile-image">
+                    <img src="images/sumiao.gif" alt="个人头像" loading="lazy">
+                </div>
+                <div class="profile-info">
+                    <h2>基本信息</h2>
+                    <ul class="info-list">
+                        <li><span class="info-label">QQ号：</span><span class="info-value">312481380</span></li>
+                        <li><span class="info-label">生日：</span><span class="info-value">9月27日</span></li>
+                        <li><span class="info-label">星座：</span><span class="info-value">天秤座</span></li>
+                        <li><span class="info-label">身高：</span><span class="info-value">168cm</span></li>
+                        <li><span class="info-label">体重：</span><span class="info-value">60kg</span></li>
+                    </ul>
+                    <div class="bio-text">
+                        <h3>个人特质</h3>
+                        <p>喜欢安静，喜欢蓝色、黑色、白色、灰色、紫色。</p>
+                        <p>喜欢发呆，喜欢睡觉，喜欢看书，喜欢一个人。</p>
+                        <p>喜欢安静的音乐，喜欢淡淡的忧伤，喜欢淡淡的快乐。</p>
+                        <p>不喜欢吵闹，不喜欢虚伪，不喜欢复杂的人际关系。</p>
+                        <p>觉得人活着，最重要的就是开心，其他的都不重要。</p>
+                        <p>觉得友情比爱情更可靠，亲情比友情更伟大。</p>
+                        <p>觉得生命中最珍贵的，是那些懂你的人，和你懂的人。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="quick-links-title">
+            <h2 id="quick-links-title" class="section-title">快速导航</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <a href="album.html" style="display: block; padding: 1.5rem; text-align: center; background: var(--bg-light); border-radius: 8px; transition: all 0.3s ease;" onmouseover="this.style.background='var(--accent-color)'; this.style.color='white'" onmouseout="this.style.background='var(--bg-light)'; this.style.color='var(--primary-color)'">
+                    <strong style="font-size: 1.2rem;">📷 相册</strong><br>
+                    <small style="color: var(--text-light);">生活点滴，记录美好瞬间</small>
+                </a>
+                <a href="shitou.html" style="display: block; padding: 1.5rem; text-align: center; background: var(--bg-light); border-radius: 8px; transition: all 0.3s ease;" onmouseover="this.style.background='var(--accent-color)'; this.style.color='white'" onmouseout="this.style.background='var(--bg-light)'; this.style.color='var(--primary-color)'">
+                    <strong style="font-size: 1.2rem;">🪨 石头记</strong><br>
+                    <small style="color: var(--text-light);">奇石收藏，自然鬼斧神工</small>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <p>&copy; 2026 石头的心. 保留所有权利.</p>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="album.html">相册</a>
+                <a href="shitou.html">石头记</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+        <button class="lightbox-close" id="lightbox-close" aria-label="关闭预览">&times;</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            document.querySelectorAll('.gallery-item img, .album-thumb img, .shitou-card img').forEach(img => {
+                img.style.cursor = 'zoom-in';
+                img.addEventListener('click', function() {
+                    lightboxImg.src = this.src;
+                    lightboxImg.alt = this.alt;
+                    lightboxCaption.textContent = this.alt || this.nextElementSibling?.textContent || '';
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    closeLightbox();
+                }
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+                lightboxImg.src = '';
+            }
+        });
+    </script>
+</body>
+</html>

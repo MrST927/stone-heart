@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>石头记 - 石头的心</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="site-title">石头记</h1>
+            <p class="site-subtitle">奇石收藏 · 自然鬼斧神工 · 赏石悟道</p>
+        </div>
+    </header>
+
+    <nav class="nav" role="navigation" aria-label="主导航">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">首页</a></li>
+            <li class="nav-item"><a href="album.html">相册</a></li>
+            <li class="nav-item"><a href="shitou.html" class="active" aria-current="page">石头记</a></li>
+        </ul>
+    </nav>
+
+    <main class="main" role="main">
+        <section class="section" aria-labelledby="shitou-title">
+            <h2 id="shitou-title" class="section-title">奇石赏析</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">共 9 块奇石，每块都有其独特的韵味与故事</p>
+            <div class="shitou-grid" role="list" aria-label="奇石收藏">
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/2.gif" alt="石头精品(原石)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">石头精品</h3>
+                        <p class="card-desc">原石之美，天然形成，未经雕琢，自有天地正气。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/3.jpg" alt="石头漂流瓶(底座)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">石头漂流瓶</h3>
+                        <p class="card-desc">底座设计巧妙，石如瓶中信，承载着时光的漂流故事。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/4.jpg" alt="石头收藏(彩色前)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">彩色收藏</h3>
+                        <p class="card-desc">色泽斑斓，层次分明，大自然的调色盘倾注于一方寸石间。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/5.jpg" alt="石头收藏(彩色后)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">彩色收藏·背面</h3>
+                        <p class="card-desc">另一面风景，别有洞天，石之变幻莫测于此可见一斑。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/6.JPG" alt="石头是什么(顶面)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">石之顶面</h3>
+                        <p class="card-desc">俯瞰石面，纹理如山川河流，壮阔尽收掌心之中。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/7.gif" alt="石头造型(侧面)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">造型独特</h3>
+                        <p class="card-desc">侧影如山峦起伏，线条流畅自然，宛若微缩版山水画卷。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/8.gif" alt="以前石头样子(一块石)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">往昔石影</h3>
+                        <p class="card-desc">记录石头最初的模样，岁月沉淀，见证时光流转。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/9.gif" alt="第一块石头" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">初识奇石</h3>
+                        <p class="card-desc">收藏的第一块石头，开启赏石之旅，纪念意义非凡。</p>
+                    </div>
+                </article>
+                <article class="shitou-card" role="listitem">
+                    <img src="shitou/10.JPG" alt="那些年石头(多块石)" loading="lazy">
+                    <div class="card-content">
+                        <h3 class="card-title">岁月石语</h3>
+                        <p class="card-desc">多块奇石同框，那些年的收藏时光，每块石头都有故事。</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <p>&copy; 2026 石头的心. 保留所有权利.</p>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="album.html">相册</a>
+                <a href="shitou.html">石头记</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+        <button class="lightbox-close" id="lightbox-close" aria-label="关闭预览">&times;</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            document.querySelectorAll('.shitou-card img').forEach(img => {
+                img.style.cursor = 'zoom-in';
+                img.addEventListener('click', function() {
+                    lightboxImg.src = this.src;
+                    lightboxImg.alt = this.alt;
+                    lightboxCaption.textContent = this.alt;
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    closeLightbox();
+                }
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+                lightboxImg.src = '';
+            }
+        });
+    </script>
+</body>
+</html>

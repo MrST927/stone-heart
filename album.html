@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>相册 - 石头的心</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <h1 class="site-title">相册</h1>
+            <p class="site-subtitle">记录生活点滴，留住美好瞬间</p>
+        </div>
+    </header>
+
+    <nav class="nav" role="navigation" aria-label="主导航">
+        <ul class="nav-list">
+            <li class="nav-item"><a href="index.html">首页</a></li>
+            <li class="nav-item"><a href="album.html" class="active" aria-current="page">相册</a></li>
+            <li class="nav-item"><a href="shitou.html">石头记</a></li>
+        </ul>
+    </nav>
+
+    <main class="main" role="main">
+        <section class="section" aria-labelledby="album-title">
+            <h2 id="album-title" class="section-title">生活相册</h2>
+            <p style="color: var(--text-light); margin-bottom: 1.5rem;">共 12 张照片，点击查看大图</p>
+            <div class="album-thumbs" role="list" aria-label="相册缩略图">
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic1.jpg" data-caption="相册照片 1">
+                        <img src="images/01.jpg" alt="相册照片 1" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic2.jpg" data-caption="相册照片 2">
+                        <img src="images/02.jpg" alt="相册照片 2" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic3.jpg" data-caption="相册照片 3">
+                        <img src="images/03.jpg" alt="相册照片 3" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic4.JPG" data-caption="相册照片 4">
+                        <img src="images/04.jpg" alt="相册照片 4" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic5.jpg" data-caption="相册照片 5">
+                        <img src="images/05.jpg" alt="相册照片 5" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic6.jpg" data-caption="相册照片 6">
+                        <img src="images/06.jpg" alt="相册照片 6" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic7.JPG" data-caption="相册照片 7">
+                        <img src="images/07.jpg" alt="相册照片 7" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic8.JPG" data-caption="相册照片 8">
+                        <img src="images/08.jpg" alt="相册照片 8" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic9.JPG" data-caption="相册照片 9">
+                        <img src="images/09.jpg" alt="相册照片 9" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic10.JPG" data-caption="相册照片 10">
+                        <img src="images/10.jpg" alt="相册照片 10" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic11.JPG" data-caption="相册照片 11">
+                        <img src="images/11.jpg" alt="相册照片 11" loading="lazy">
+                    </a>
+                </figure>
+                <figure class="album-thumb" role="listitem">
+                    <a href="images/pic12.jpg" data-caption="相册照片 12">
+                        <img src="images/12.jpg" alt="相册照片 12" loading="lazy">
+                    </a>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <p>&copy; 2026 石头的心. 保留所有权利.</p>
+            <div class="footer-links">
+                <a href="index.html">首页</a>
+                <a href="album.html">相册</a>
+                <a href="shitou.html">石头记</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览">
+        <button class="lightbox-close" id="lightbox-close" aria-label="关闭预览">&times;</button>
+        <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxCaption = document.getElementById('lightbox-caption');
+            const lightboxClose = document.getElementById('lightbox-close');
+
+            document.querySelectorAll('.album-thumb a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    lightboxImg.src = this.href;
+                    lightboxImg.alt = this.querySelector('img').alt;
+                    lightboxCaption.textContent = this.dataset.caption || '';
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) closeLightbox();
+            });
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+                    closeLightbox();
+                }
+            });
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = '';
+                lightboxImg.src = '';
+            }
+        });
+    </script>
+</body>
+</html>
